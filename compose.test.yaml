@@ -1,0 +1,51 @@
+# Throwaway copy of the app for tests. It has its own name, network and in-memory database,
+# so it cannot touch real transactions. Run it with: node scripts/test.mjs
+name: finance-app-test
+
+services:
+  db:
+    extends: { file: compose.yaml, service: db }
+    volumes: !override []
+    tmpfs: /var/lib/postgresql
+    networks: !override [internal]
+    restart: "no"
+
+  backend:
+    extends: { file: compose.yaml, service: backend }
+    restart: "no"
+
+  frontend:
+    extends: { file: compose.yaml, service: frontend }
+    ports: !override []
+    networks: !override [internal]
+    restart: "no"
+
+  pytest:
+    build: { context: backend, target: test }
+    environment:
+      TEST_DATABASE_ADMIN_URL: postgresql://finance:finance@db/finance
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal]
+
+  vitest:
+    build: { context: frontend, target: test }
+    network_mode: none
+
+  playwright:
+    build: e2e
+    # Shares the frontend's network, so the app is at localhost as it is for the user.
+    network_mode: service:frontend
+    environment:
+      DATABASE_URL: postgresql://finance:finance@db/finance
+    volumes:
+      - ./backend/tests/fixtures:/srv/fixtures:ro
+      - ./e2e/test-results:/srv/test-results
+    depends_on:
+      backend: { condition: service_healthy }
+      frontend: { condition: service_healthy }
+    ipc: host
+
+networks:
+  internal:
+    internal: true

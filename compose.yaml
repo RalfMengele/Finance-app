@@ -1,0 +1,59 @@
+name: finance-app
+
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: finance
+      POSTGRES_USER: finance
+      # The database is reachable only from the backend, so this is not a secret.
+      POSTGRES_PASSWORD: finance
+      # Makes search ignore case for umlauts too.
+      POSTGRES_INITDB_ARGS: --locale-provider=builtin --builtin-locale=C.UTF-8
+    volumes:
+      - db-data:/var/lib/postgresql
+    networks: [internal]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -h 127.0.0.1 -U finance -d finance]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: backend
+      target: app
+    environment:
+      DATABASE_URL: postgresql+psycopg://finance:finance@db/finance
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: frontend
+      target: app
+    ports:
+      # 127.0.0.1 keeps the app off the home network.
+      - "127.0.0.1:${APP_PORT:-8420}:8080"
+    # No DNS server, so outside names cannot be looked up.
+    dns: 127.0.0.1
+    networks: [internal, edge]
+    # start.sh removes the route to the internet, then gives these rights up.
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, SETUID, SETGID]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+networks:
+  # No route to the outside.
+  internal:
+    internal: true
+  # Needed only to publish the port.
+  edge:
+
+volumes:
+  db-data:

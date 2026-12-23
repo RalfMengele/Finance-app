@@ -1,0 +1,9 @@
+{
+  "name": "finance-app-e2e",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "pg": "8.16.3"
+  }
+}

@@ -5,3 +5,15 @@
 
 # Local settings and secrets
 .env
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Generated files
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+test-results/
+playwright-report/
+.playwright-cli/
+screenshots/
