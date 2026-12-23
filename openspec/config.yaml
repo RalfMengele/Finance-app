@@ -1,0 +1,19 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Follow the project rules in CLAUDE.md. Feature order and the budgeting model are in openspec/roadmap.md.
+  The running app must work with no internet connection.
+  Specs and fixtures must never contain real bank data.
+  Facts about the Trade Republic CSV that were not checked against a real export must be marked as assumptions.
+
+rules:
+  proposal:
+    - State what is out of scope.
+    - List the assumptions Ralf should confirm.
+
+operations:
+  apply:
+    guidance:
+      - For edge cases or sensible divergences from the approved specs, make a good assumption, continue, and list each one in the end report with a suggested spec update.
+      - Do not edit approved specs to match a divergence until Ralf agrees.

@@ -1,0 +1,7 @@
+# Real bank data stays out of Git
+/private/
+*.csv
+!**/fixtures/**/*.csv
+
+# Local settings and secrets
+.env
