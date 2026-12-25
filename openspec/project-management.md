@@ -1,7 +1,6 @@
 # Status quo
 - App: http://localhost:8420 ([how to start](../README.md))
 - Your turn:
-  - [ ] Try buckets and approve the merge
   - [ ] Review the [Gmail and tax concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G) and answer its questions
   - [ ] Confirm the road map order
 
@@ -16,10 +15,10 @@ Shows all transactions, with search and filters by date and label. Totals show s
 **Local and offline** ([spec](specs/local-hosting/spec.md))  
 The app runs only on your PC and makes no internet connections. Your data survives restarts and updates.
 
-# Road map
-
-**Buckets and learning model** (branch `spending-buckets`, [spec](changes/spending-buckets/proposal.md))  
+**Buckets and learning model** ([buckets](specs/buckets/spec.md), [suggestions](specs/bucket-suggestions/spec.md))  
 Sorts each transaction into a bucket and shows the three best matches with confidence. It learns when you correct a bucket.
+
+# Road map
 
 **Budgets and dashboard** ([idea](https://github.com/RalfMengele/Finance-app/blob/db7657391f8ca6a9496881a5db49a0f7a01fbc15/openspec/roadmap.md))  
 Gives each bucket a budget for the year and shows where you are over. Uneven costs such as holidays can use the whole year's budget at any time.
