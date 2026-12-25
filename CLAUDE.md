@@ -11,7 +11,10 @@ A personal finance app that tracks Ralf's spending against budgets. It runs enti
   - the spec change you suggest
 - **One branch per feature.** Each OpenSpec change gets its own branch, named after the change. It holds the spec, the code and the archive step, and is merged into `main` once Ralf approves the result.
 - Do not change an approved spec to match a divergence until Ralf agrees.
-- Status, finished specs and the order of features are in `openspec/project-management.md`. Keep it very short: one line per item, with a link.
+- **`openspec/project-management.md` is Ralf's overview.** Each feature has its name, a link and a description of two short sentences. Keep it current:
+  - Planned: listed under "Road map" with a link to its concept, if there is one. No spec yet.
+  - Next up: create the branch and write the spec there, in `openspec/changes/`. Add the branch name to the road map entry. Ralf reviews the spec before any code is written.
+  - Done: once Ralf approves the result, archive the change on the branch so its spec moves to `openspec/specs/`, move the entry to "Done (specs)", then merge into `main`.
 
 ## Project rules
 
