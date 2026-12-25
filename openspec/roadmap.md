@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: step 1 is being built.
+Status: step 1 is done.
 
 Each step is its own OpenSpec change, approved before it is built, and leaves a usable app.
 
@@ -48,6 +48,6 @@ To settle in step 3: whether anything left over, or overspent, moves into the ne
 - The model is small and trains on your PC. Before it has enough of your corrections, it starts from the merchant category code that card payments carry.
 
 **Step 5, Refund matching.**
-- According to a third-party description of the export, card refunds arrive without a merchant name. Matching must therefore rely on amount, date and description, and will sometimes be uncertain.
+- In a real export, 32 of 33 card refunds carried the shop name. Matching uses shop name, amount and date. The rest can only be matched by amount and date, and will sometimes be uncertain.
 - Clear matches are linked automatically. Uncertain ones are suggested for you to confirm. Partial refunds are supported.
 - Until step 5, refunds are recognized and labelled but not linked to the purchase.

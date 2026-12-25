@@ -27,10 +27,12 @@ The dashboard in step 3 needs interactive charts. nginx serves the built files a
 
 ### Two Docker networks
 - `internal` connects all three containers and is marked `internal: true`, which blocks outside access. The backend and database are only on this network.
-- `edge` holds only the frontend, because Docker does not publish ports from an internal network. Its port is bound to `127.0.0.1`. IP masquerading is turned off to stop outbound connections.
+- `edge` holds only the frontend, because Docker does not publish ports from an internal network. Its port is bound to `127.0.0.1`. Turning off IP masquerading did not stop outbound connections on Docker Desktop, so the container removes its default route when it starts, before it gives up administrator rights. If that fails, it does not start.
 - nginx sends a Content Security Policy that allows only the app's own address. Fonts and scripts are bundled.
 
-Task 1.3 tests the outbound block on all containers, because the masquerade setting has not been tried on Docker Desktop.
+`scripts/check-setup.mjs` tests the outbound block on all containers.
+
+nginx also refuses requests that another website sends through the browser, and requests for any host name other than `localhost` and `127.0.0.1`.
 
 ### Data model
 - `imports`: file name, time and the four result counts.

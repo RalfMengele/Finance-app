@@ -41,6 +41,13 @@ The running system SHALL work without internet access and SHALL NOT make connect
 - **WHEN** any page of the app is opened
 - **THEN** the browser requests files and data only from the app's local address
 
+### Requirement: Other websites cannot use the app
+The system SHALL refuse requests to its data that come from another website open in the user's browser.
+
+#### Scenario: Another website sends a request
+- **WHEN** a page from another website sends a request to the app's local address
+- **THEN** the app refuses it and no data is read or changed
+
 ### Requirement: Data survives restarts
 The system SHALL keep imported transactions when the containers are stopped, restarted or rebuilt.
 

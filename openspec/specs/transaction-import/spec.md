@@ -1,10 +1,10 @@
-# Spec Delta
+# transaction-import Specification
 
 ## Purpose
 
 Brings Trade Republic transaction exports into the app completely, without duplicates, and with a clear label for what each transaction is.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Upload a Trade Republic export
 The system SHALL let the user upload one Trade Republic transaction export at a time, as a UTF-8, comma-separated CSV file of up to 20 MB.
@@ -79,6 +79,10 @@ The system SHALL give every imported transaction exactly one label: Spending, Re
 
 #### Scenario: Card payment
 - **WHEN** a `CASH` row has a type starting with `CARD_TRANSACTION` and a negative amount
+- **THEN** it is labelled Spending
+
+#### Scenario: Card payment of zero
+- **WHEN** a `CASH` row has a type starting with `CARD_TRANSACTION` and an amount of zero
 - **THEN** it is labelled Spending
 
 #### Scenario: Card fee

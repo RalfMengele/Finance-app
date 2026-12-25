@@ -28,4 +28,4 @@
 - [x] 4.1 Run the main flow as a Playwright test: start, import, filter, import an overlapping file, rebuild; verify that the data is complete and has no duplicates
 - [x] 4.2 Load 10,000 invented transactions; verify that the list, search and filters respond within one second
 - [x] 4.3 Record the browser's requests during the main flow; verify that all go to the local address
-- [ ] 4.4 Import Ralf's real export with Ralf; verify that the counts add up and review any Needs review rows
+- [x] 4.4 Import Ralf's real export with Ralf; verify that the counts add up and review any Needs review rows
