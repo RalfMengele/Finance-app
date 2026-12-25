@@ -20,6 +20,9 @@ Sorts each transaction into a bucket and shows the three best matches with confi
 
 # Road map
 
+**Confirm several transactions** (branch `confirm-several`, [spec](changes/confirm-several/proposal.md))  
+Select several transactions and confirm them in one step. The app then keeps their buckets and learns from them.
+
 **Budgets and dashboard** ([idea](https://github.com/RalfMengele/Finance-app/blob/db7657391f8ca6a9496881a5db49a0f7a01fbc15/openspec/roadmap.md))  
 Gives each bucket a budget for the year and shows where you are over. Uneven costs such as holidays can use the whole year's budget at any time.
 
