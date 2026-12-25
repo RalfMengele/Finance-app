@@ -32,7 +32,7 @@ The learning model also uses what you bought, not only the shop name. It still w
 **Local LLM set up** ([concept](https://claude.ai/artifact/L3DNCyFToCY2b8SivLM3qP))  
 Runs a small AI model on your PC that starts with the app. It needs no internet once installed.
 
-**Local LLM for low confidence categorizations** ([concept](https://claude.ai/artifact/L3DNCyFToCY2b8SivLM3qP))  
+**Local LLM for low confidence categorizations** ([concept](https://claude.ai/artifact/L3DNCyFToCY2b8SivLM3qP), branch `ai-bucket-suggestions`)  
 Looks at transactions the learning model is unsure about. It suggests a bucket, or a new one if none fits.
 
 **Local LLM for tax deductible spending** ([concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G))  
