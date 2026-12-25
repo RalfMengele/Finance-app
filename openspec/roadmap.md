@@ -1,18 +1,17 @@
 # Roadmap
 
-Status: step 1 is done.
+Status: step 1 is done, step 2 is being built.
 
 Each step is its own OpenSpec change, approved before it is built, and leaves a usable app.
 
 | Step | Feature | What you can do afterwards |
 |---|---|---|
 | 1 | **Import Trade Republic CSV** (`import-trade-republic-csv`) | Start the app, load an export and see your transactions |
-| 2 | **Buckets** | Sort transactions into default buckets, add your own, and assign all payments to one merchant at once |
+| 2 | **Buckets that learn** (`spending-buckets`) | Get a bucket suggestion for each transaction, correct it and add your own buckets. The model learns from your corrections |
 | 3 | **Year budgets and dashboard** | See what you spent on what this year and where you are over budget |
-| 4 | **Smart categorization** | Get bucket suggestions that learn from your corrections |
-| 5 | **Refund matching** | Have returned purchases cancel out in the right bucket and month |
+| 4 | **Refund matching** | Have returned purchases cancel out in the right bucket and month |
 
-Buckets come before the model because your first manual choices are what it learns from.
+Ralf moved the learning model ahead of budgets on 2026-12-25.
 
 ## Budgeting model: a year plan with two kinds of bucket
 
@@ -38,16 +37,7 @@ To settle in step 3: whether anything left over, or overspent, moves into the ne
 
 ## Notes for later steps
 
-**Step 2, Buckets.** Draft defaults: Groceries, Eating out, Housing, Utilities and internet, Transport, Health, Insurance, Shopping, Leisure, Subscriptions, Holidays, Gifts, and General expenses. Transfers to your own accounts can be marked as not spending.
-
-**Step 4, Smart categorization.**
-- Each transaction shows its three most likely buckets, each with a confidence score. The first is assigned.
-- Below a confidence threshold, the transaction goes to General expenses and still shows the three suggestions.
-- Assumption: "confidence intervals" means a percentage for each suggested bucket, not a statistical range.
-- Correcting a bucket teaches the model. It never changes a bucket you set yourself.
-- The model is small and trains on your PC. Before it has enough of your corrections, it starts from the merchant category code that card payments carry.
-
-**Step 5, Refund matching.**
+**Step 4, Refund matching.**
 - In a real export, 32 of 33 card refunds carried the shop name. Matching uses shop name, amount and date. The rest can only be matched by amount and date, and will sometimes be uncertain.
 - Clear matches are linked automatically. Uncertain ones are suggested for you to confirm. Partial refunds are supported.
-- Until step 5, refunds are recognized and labelled but not linked to the purchase.
+- Until step 4, refunds are recognized and labelled but not linked to the purchase.
