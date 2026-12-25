@@ -20,6 +20,9 @@ Sorts each transaction into a bucket and shows the three best matches with confi
 
 # Road map
 
+**Spending overview** (branch `spending-overview`, [spec](changes/spending-overview/proposal.md))  
+A new tab shows how much went into each bucket and its share in percent. You can look at a month, a year or all years.
+
 **Budgets and dashboard** ([idea](https://github.com/RalfMengele/Finance-app/blob/db7657391f8ca6a9496881a5db49a0f7a01fbc15/openspec/roadmap.md))  
 Gives each bucket a budget for the year and shows where you are over. Uneven costs such as holidays can use the whole year's budget at any time.
 
