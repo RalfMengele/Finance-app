@@ -35,7 +35,7 @@ Runs a small AI model on your PC that starts with the app. It needs no internet 
 **Local LLM for low confidence categorizations** ([concept](https://claude.ai/artifact/L3DNCyFToCY2b8SivLM3qP))  
 Looks at transactions the learning model is unsure about. It suggests a bucket, or a new one if none fits.
 
-**Local LLM for tax deductible spending** ([concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G))  
+**Local LLM for tax deductible spending** ([concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G), branch `tax-deductions`)  
 Flags expenses you may be able to deduct and shows them in their own tab. The AI reviews and comments on them, and only you confirm.
 
 **Refund matching** ([idea](https://github.com/RalfMengele/Finance-app/blob/db7657391f8ca6a9496881a5db49a0f7a01fbc15/openspec/roadmap.md))  
