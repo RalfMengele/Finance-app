@@ -28,6 +28,15 @@ imports = Table(
     Column("not_imported", Integer, nullable=False),
 )
 
+buckets = Table(
+    "buckets",
+    metadata,
+    Column("id", BigInteger, Identity(), primary_key=True),
+    Column("name", Text, nullable=False),
+    Column("kind", Text, nullable=False),  # normal, general or not_spending
+    Column("starter_key", Text, unique=True),  # links a default bucket to app.starter
+)
+
 transactions = Table(
     "transactions",
     metadata,
@@ -47,4 +56,8 @@ transactions = Table(
     Column("label", Text, nullable=False),
     # All original columns as text, in file order (JSON keeps the order, JSONB would not).
     Column("raw", JSON, nullable=False),
+    # Only spending and refunds have a bucket.
+    Column("bucket_id", BigInteger, ForeignKey("buckets.id")),
+    Column("bucket_source", Text),  # user, model or unsure
+    Column("suggestions", JSON(none_as_null=True)),  # up to three: {"bucket_id", "confidence"}
 )

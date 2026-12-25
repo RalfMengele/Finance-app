@@ -1,14 +1,27 @@
 import { useEffect, useState } from "react";
-import { type Filters, LABELS, type Label, loadTransactions, type Transaction, type TransactionPage } from "./api";
+import {
+  type Bucket,
+  type Filters,
+  LABELS,
+  type Label,
+  loadBuckets,
+  loadTransactions,
+  PAGE_SIZE,
+  type Transaction,
+  type TransactionPage,
+} from "./api";
 import { DetailsDialog } from "./DetailsDialog";
-import { displayName, formatCount, formatDate, formatEuro } from "./format";
+import { displayName, formatConfidence, formatCount, formatDate, formatEuro } from "./format";
 import { currentYear, periods } from "./periods";
 
 const SEARCH_DELAY_MS = 200;
-const NO_FILTERS: Filters = { from: "", to: "", label: "", search: "" };
+const MESSAGE_MS = 8000;
+const NO_FILTERS: Filters = { from: "", to: "", label: "", bucket: "", search: "" };
 
-export function TransactionsPage() {
+export function TransactionsPage({ bucket }: { bucket: string }) {
   const [filters, setFilters] = useState<Filters>(() => {
+    // Links to a bucket cover all years, so that nothing is missed.
+    if (bucket) return { ...NO_FILTERS, bucket };
     const { from, to } = currentYear(new Date());
     return { ...NO_FILTERS, from, to };
   });
@@ -16,6 +29,18 @@ export function TransactionsPage() {
   const [error, setError] = useState("");
   const [loadingMore, setLoadingMore] = useState(false);
   const [openId, setOpenId] = useState<number | null>(null);
+  const [buckets, setBuckets] = useState<Bucket[]>([]);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    loadBuckets().then(setBuckets, (reason: Error) => setError(reason.message));
+  }, []);
+
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(""), MESSAGE_MS);
+    return () => clearTimeout(timer);
+  }, [message]);
 
   useEffect(() => {
     const abort = new AbortController();
@@ -50,6 +75,19 @@ export function TransactionsPage() {
     setLoadingMore(false);
   }
 
+  async function bucketChosen(text: string) {
+    setOpenId(null);
+    setMessage(text);
+    const before = page;
+    try {
+      const shown = Math.max(before?.items.length ?? 0, PAGE_SIZE);
+      const reloaded = await loadTransactions(filters, 0, new AbortController().signal, shown);
+      setPage((now) => (now === before ? reloaded : now));
+    } catch (reason) {
+      setError((reason as Error).message);
+    }
+  }
+
   const change = (values: Partial<Filters>) => setFilters((now) => ({ ...now, ...values }));
 
   if (error && !page) return <p className="message error" role="alert">{error}</p>;
@@ -69,7 +107,7 @@ export function TransactionsPage() {
   return (
     <>
       <h1>Transactions</h1>
-      <FilterRow filters={filters} change={change} />
+      <FilterRow buckets={buckets} filters={filters} change={change} />
       {error && <p className="message error" role="alert">{error}</p>}
       <dl className="totals">
         <Total name="Spending" amount={page.totals.spending} />
@@ -98,12 +136,25 @@ export function TransactionsPage() {
           </div>
         </>
       )}
-      {openId !== null && <DetailsDialog id={openId} close={() => setOpenId(null)} />}
+      {openId !== null && (
+        <DetailsDialog id={openId} buckets={buckets} chosen={bucketChosen} close={() => setOpenId(null)} />
+      )}
+      <p className="toast" role="status">
+        {message}
+      </p>
     </>
   );
 }
 
-function FilterRow({ filters, change }: { filters: Filters; change: (values: Partial<Filters>) => void }) {
+function FilterRow({
+  buckets,
+  filters,
+  change,
+}: {
+  buckets: Bucket[];
+  filters: Filters;
+  change: (values: Partial<Filters>) => void;
+}) {
   return (
     <div className="filters" role="search">
       <div className="periods" role="group" aria-label="Period">
@@ -132,6 +183,18 @@ function FilterRow({ filters, change }: { filters: Filters; change: (values: Par
           <option value="">All labels</option>
           {Object.entries(LABELS).map(([value, name]) => (
             <option key={value} value={value}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Bucket
+        <select value={filters.bucket} onChange={(e) => change({ bucket: e.target.value })}>
+          <option value="">All buckets</option>
+          <option value="unsure">Not sure</option>
+          {buckets.map(({ id, name }) => (
+            <option key={id} value={id}>
               {name}
             </option>
           ))}
@@ -168,6 +231,7 @@ function TransactionTable({ items, open }: { items: Transaction[]; open: (id: nu
           <th>Date</th>
           <th>Name</th>
           <th>Description</th>
+          <th>Bucket</th>
           <th>Label</th>
           <th className="amount">Total</th>
         </tr>
@@ -184,6 +248,9 @@ function TransactionTable({ items, open }: { items: Transaction[]; open: (id: nu
             </td>
             <td className="description">{item.name && item.description !== item.name ? item.description : ""}</td>
             <td>
+              <BucketCell item={item} />
+            </td>
+            <td>
               <span className={`label ${item.label}`}>{LABELS[item.label]}</span>
             </td>
             <td className="amount">{formatEuro(item.total)}</td>
@@ -191,5 +258,17 @@ function TransactionTable({ items, open }: { items: Transaction[]; open: (id: nu
         ))}
       </tbody>
     </table>
+  );
+}
+
+function BucketCell({ item }: { item: Transaction }) {
+  if (!item.bucket) return null;
+  return (
+    <>
+      {item.bucket}{" "}
+      {item.bucket_source === "user" && <span className="source">your choice</span>}
+      {item.bucket_source === "unsure" && <span className="label needs_review">Not sure</span>}
+      {item.confidence !== null && <span className="source">{formatConfidence(item.confidence)}</span>}
+    </>
   );
 }

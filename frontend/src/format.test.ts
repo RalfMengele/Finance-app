@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { displayName, formatCount, formatDate, formatEuro } from "./format";
+import { choiceMessage } from "./DetailsDialog";
+import { displayName, formatConfidence, formatCount, formatDate, formatEuro } from "./format";
 import { currentYear, periods } from "./periods";
 
 // Intl puts a non-breaking space before the euro sign.
@@ -19,6 +20,20 @@ test("large amounts keep their exact cents", () => {
 test("dates and counts use the German format", () => {
   expect(formatDate("2026-12-31")).toBe("31.12.2026");
   expect(formatCount(10000)).toBe("10.000");
+});
+
+test("confidence is a whole percentage", () => {
+  expect(formatConfidence(0.87).replace("\u00a0", " ")).toBe("87 %");
+});
+
+test("the message after a choice says what else changed", () => {
+  expect(choiceMessage("Gifts", { chosen: 1, moved: 0 })).toBe("Saved in Gifts.");
+  expect(choiceMessage("Gifts", { chosen: 7, moved: 1 })).toBe(
+    "Saved 7 transactions in Gifts. The app also moved 1 other transaction.",
+  );
+  expect(choiceMessage(null, { chosen: 1, moved: 2 })).toBe(
+    "The app decides again. The app also moved 2 other transactions.",
+  );
 });
 
 test("a missing name falls back to the description, then the type", () => {

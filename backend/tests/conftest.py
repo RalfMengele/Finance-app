@@ -19,14 +19,28 @@ def database():
     command.upgrade(Config("alembic.ini"), "head")
 
 
-@pytest.fixture
-def engine(database):
-    from sqlalchemy import text
+@pytest.fixture(scope="session")
+def default_buckets(database):
+    from sqlalchemy import select
 
     from app.db import engine
+    from app.models import buckets
+
+    with engine.connect() as connection:
+        rows = connection.execute(select(buckets).order_by(buckets.c.id)).mappings()
+        return [{key: value for key, value in row.items() if key != "id"} for row in rows]
+
+
+@pytest.fixture
+def engine(default_buckets):
+    from sqlalchemy import insert, text
+
+    from app.db import engine
+    from app.models import buckets
 
     with engine.begin() as connection:
-        connection.execute(text("TRUNCATE imports, transactions RESTART IDENTITY CASCADE"))
+        connection.execute(text("TRUNCATE imports, transactions, buckets RESTART IDENTITY CASCADE"))
+        connection.execute(insert(buckets), default_buckets)
     return engine
 
 

@@ -1,15 +1,21 @@
 import { useEffect, useState } from "react";
 import { isReady } from "./api";
+import { BucketsPage } from "./BucketsPage";
 import { ImportPage } from "./ImportPage";
 import { TransactionsPage } from "./TransactionsPage";
 
-type Page = "transactions" | "import";
+const PAGES = { transactions: "Transactions", buckets: "Buckets", import: "Import" };
+type Page = keyof typeof PAGES;
 
-const pageFromAddress = (): Page => (location.hash === "#import" ? "import" : "transactions");
+/** "#transactions/unsure" opens the transactions page with that bucket filter. */
+function placeFromAddress(): { page: Page; bucket: string } {
+  const [page, bucket = ""] = location.hash.slice(1).split("/");
+  return { page: page in PAGES ? (page as Page) : "transactions", bucket };
+}
 
 export function App() {
   const [ready, setReady] = useState(false);
-  const [page, setPage] = useState(pageFromAddress);
+  const [{ page, bucket }, setPlace] = useState(placeFromAddress);
 
   useEffect(() => {
     if (ready) return;
@@ -28,7 +34,7 @@ export function App() {
   }, [ready]);
 
   useEffect(() => {
-    const update = () => setPage(pageFromAddress());
+    const update = () => setPlace(placeFromAddress());
     addEventListener("hashchange", update);
     return () => removeEventListener("hashchange", update);
   }, []);
@@ -41,12 +47,11 @@ export function App() {
           Finance App
         </span>
         <nav>
-          <a href="#transactions" aria-current={page === "transactions" ? "page" : undefined}>
-            Transactions
-          </a>
-          <a href="#import" aria-current={page === "import" ? "page" : undefined}>
-            Import
-          </a>
+          {Object.entries(PAGES).map(([key, name]) => (
+            <a key={key} href={`#${key}`} aria-current={page === key ? "page" : undefined}>
+              {name}
+            </a>
+          ))}
         </nav>
       </header>
       <main>
@@ -57,8 +62,10 @@ export function App() {
           </div>
         ) : page === "import" ? (
           <ImportPage />
+        ) : page === "buckets" ? (
+          <BucketsPage />
         ) : (
-          <TransactionsPage />
+          <TransactionsPage key={bucket} bucket={bucket} />
         )}
       </main>
     </>

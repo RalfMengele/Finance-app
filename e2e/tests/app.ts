@@ -12,6 +12,8 @@ export const test = base.extend({
     const db = new pg.Client(process.env.DATABASE_URL);
     await db.connect();
     await db.query("TRUNCATE imports, transactions RESTART IDENTITY CASCADE");
+    // Tests may add buckets; the default ones have fixed names and stay.
+    await db.query("DELETE FROM buckets WHERE kind = 'normal' AND starter_key IS NULL");
     await db.end();
 
     const problems: string[] = [];

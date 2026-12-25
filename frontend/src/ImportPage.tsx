@@ -80,6 +80,13 @@ function Result({ result }: { result: ImportResult }) {
         <Count name="Not imported" count={counts.not_imported} />
       </dl>
 
+      {result.sorting.sorted + result.sorting.unsure > 0 && (
+        <p>
+          {formatCount(result.sorting.sorted)} sorted into buckets, {formatCount(result.sorting.unsure)} not sure.{" "}
+          {result.sorting.unsure > 0 && <a href="#transactions/unsure">Check the ones the app is not sure about</a>}
+        </p>
+      )}
+
       {result.unknown_types.length > 0 && (
         <div className="message warning">
           <h3>Unknown transaction types</h3>

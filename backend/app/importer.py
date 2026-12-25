@@ -7,9 +7,9 @@ from sqlalchemy import Engine, func, insert, select
 from app.labels import Label
 from app.models import imports, transactions
 from app.parser import ParsedFile, Row, parse_datetime, parse_number
+from app.sorting import lock, sort_transactions
 
 NUMERIC_COLUMNS = {"shares", "price", "amount", "fee", "tax", "original_amount", "fx_rate"}
-IMPORT_LOCK = 8420
 ROW_FIELDS = (
     "transaction_id", "date", "occurred_at", "category", "type", "name", "description",
     "amount", "fee", "tax", "total", "raw",
@@ -40,7 +40,7 @@ def differences(stored: dict[str, str], new: dict[str, str]) -> list[dict]:
 def store(engine: Engine, file_name: str, parsed: ParsedFile) -> dict:
     with engine.begin() as connection:
         # Two imports at the same time would otherwise both see a row as new.
-        connection.execute(select(func.pg_advisory_xact_lock(IMPORT_LOCK)))
+        lock(connection)
 
         ids = [row.transaction_id for row in parsed.rows]
         known: dict[str, dict] = dict(
@@ -88,12 +88,20 @@ def store(engine: Engine, file_name: str, parsed: ParsedFile) -> dict:
                     for row in new_rows
                 ],
             )
+            sort_transactions(connection)
+        added = transactions.c.import_id == import_id
+        sources = dict(
+            connection.execute(
+                select(transactions.c.bucket_source, func.count()).where(added).group_by(transactions.c.bucket_source)
+            ).all()
+        )
 
     unknown = Counter((row.category, row.type) for row in new_rows if row.label is Label.NEEDS_REVIEW)
     return {
         "file_name": file_name,
         "rows": sum(counts.values()),
         "counts": counts,
+        "sorting": {"sorted": sources.get("model", 0), "unsure": sources.get("unsure", 0)},
         "conflicts": conflicts,
         "errors": parsed.errors,
         "unknown_types": [

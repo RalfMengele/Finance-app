@@ -22,7 +22,7 @@ docker compose down
 
 Transactions are stored in the Docker volume `finance-app_db-data` on this PC and stay there when you stop, update or rebuild the app.
 
-**`docker compose down -v` deletes them**, and so does removing the volume in Docker Desktop. Keep your exports: importing them again restores everything.
+**`docker compose down -v` deletes them**, and so does removing the volume in Docker Desktop. Keep your exports: importing them again restores the transactions, but not your buckets and the choices you made.
 
 Put real exports in `private/`. Git ignores that folder.
 
