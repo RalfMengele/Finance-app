@@ -26,7 +26,7 @@ Gives each bucket a budget for the year and shows where you are over. Uneven cos
 **Connection to Gmail API** ([concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G))  
 A separate helper on your PC fetches receipts when you import a CSV. The app itself stays offline.
 
-**ML categorization with Gmail data** ([concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G))  
+**ML categorization with Gmail data** ([concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G), branch `receipts-in-suggestions`)  
 The learning model also uses what you bought, not only the shop name. It still works when there is no receipt.
 
 **Local LLM set up** ([concept](https://claude.ai/artifact/L3DNCyFToCY2b8SivLM3qP))  
