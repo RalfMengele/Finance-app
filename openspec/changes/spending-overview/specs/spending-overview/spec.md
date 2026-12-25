@@ -1,5 +1,9 @@
 # Spec Delta
 
+## Purpose
+
+Shows how much money went into each bucket and what share that is, for any month or year.
+
 ## ADDED Requirements
 
 ### Requirement: Choose a month, a year or all years

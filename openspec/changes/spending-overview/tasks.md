@@ -34,9 +34,12 @@ Tests are written first and name the scenario they cover. All data in tests is i
   - `spending-overview / Show percent`: `the table switches to percent`
   - `spending-overview / Open a month from the table`: `a month heading opens the month`
   - the visible results of `Three buckets`, `More refunds than spending`, `Not spending in the period` and `All years`
-- [ ] 2.4 Let links to the list carry a period; verify with Playwright tests in the same file, and that links without a period still show all years:
+- [ ] 2.4 Let links to the list carry a period; verify with Playwright tests in the same file:
   - `spending-overview / Bucket in a month`: `a bucket opens its transactions`
   - `spending-overview / Go back`: `going back keeps the month`
+  - `transaction-list / Link with a period`: `a link with a period shows only that period`
+  - `transaction-list / Open a bucket from another page`: `a link without a period shows all years` (the branch `tests-from-specs` has a test for this scenario; keep that one if it is merged first)
+  - `transaction-list / Holidays this year`: the existing test stays
   - the links of `Needs review in the period` and `Not sure in the period`
 
 ## 3. Check the whole app

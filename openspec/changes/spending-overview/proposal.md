@@ -30,8 +30,7 @@ Ralf can filter the list by one bucket at a time, but cannot see where the money
 - `spending-overview`: amount and share per bucket, by month and by year
 
 ### Modified Capabilities
-
-None.
+- `transaction-list`: a link can open the list for one period
 
 ## Impact
 
