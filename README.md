@@ -50,4 +50,4 @@ Prints the columns and transaction types of an export, without names, amounts or
 
 ## How we work
 
-See [CLAUDE.md](CLAUDE.md) for the working rules and [openspec/roadmap.md](openspec/roadmap.md) for what comes next.
+See [CLAUDE.md](CLAUDE.md) for the working rules and [openspec/project-management.md](openspec/project-management.md) for the status and what comes next.

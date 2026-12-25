@@ -11,7 +11,7 @@ A personal finance app that tracks Ralf's spending against budgets. It runs enti
   - the spec change you suggest
 - **One branch per feature.** Each OpenSpec change gets its own branch, named after the change. It holds the spec, the code and the archive step, and is merged into `main` once Ralf approves the result.
 - Do not change an approved spec to match a divergence until Ralf agrees.
-- The order of features is in `openspec/roadmap.md`.
+- Status, finished specs and the order of features are in `openspec/project-management.md`. Keep it very short: one line per item, with a link.
 
 ## Project rules
 

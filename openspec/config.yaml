@@ -2,7 +2,8 @@ schema: spec-driven
 skillsScope: project
 
 context: |
-  Follow the project rules in CLAUDE.md. Feature order and the budgeting model are in openspec/roadmap.md.
+  Follow the project rules in CLAUDE.md. Status and feature order are in openspec/project-management.md.
+  The budgeting model and refund notes are in Git history: git show db76573:openspec/roadmap.md
   The running app must work with no internet connection.
   Specs and fixtures must never contain real bank data.
   Facts about the Trade Republic CSV that were not checked against a real export must be marked as assumptions.
