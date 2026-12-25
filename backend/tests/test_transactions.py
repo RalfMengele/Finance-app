@@ -16,6 +16,7 @@ def test_newest_first(client, upload):
     assert names(client.get("/api/transactions")) == ["late", "early", "old"]
 
 
+# Scenario: transaction-list / Combined filters
 def test_combined_filters(client, upload):
     upload(
         export(
@@ -36,6 +37,7 @@ def test_search_handles_umlauts_and_wildcards(client, upload):
     assert names(client.get("/api/transactions", params={"search": "%"})) == ["100% Bio"]
 
 
+# Scenario: transaction-list / Purchase and refund
 def test_purchase_and_refund_totals(client, upload):
     upload(
         export(
@@ -57,6 +59,7 @@ def test_paging_returns_every_row_once(client, upload):
     assert sorted(sum(pages, [])) == [str(n) for n in range(7)]
 
 
+# Scenario: transaction-list / Open a foreign card payment
 def test_details_show_all_original_values(client, upload):
     source = row(amount="-53.06", fee="-1.00", original_amount="-999246.70", original_currency="IDR",
                  fx_rate="0.000053", mcc_code="6011")  # fmt: skip

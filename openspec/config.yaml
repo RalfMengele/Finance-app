@@ -12,9 +12,17 @@ rules:
   proposal:
     - State what is out of scope.
     - List the assumptions Ralf should confirm.
+  specs:
+    - Write every scenario so that a test can check it, with concrete values and a visible result. Ralf approves the scenarios as the test plan.
+    - Give each scenario a name that is unique within its spec, because tests refer to it.
+  tasks:
+    - Name the test for every scenario of the change, as "<spec> / <scenario name>" followed by the test. List scenarios that need a manual check separately, with the reason.
+    - Put writing the tests before writing the code they cover.
 
 operations:
   apply:
     guidance:
+      - Write the tests of a task first and see them fail for the right reason, then write the code until they pass.
+      - Name the covered scenarios in a comment directly above each test, as described in CLAUDE.md.
       - For edge cases or sensible divergences from the approved specs, make a good assumption, continue, and list each one in the end report with a suggested spec update.
       - Do not edit approved specs to match a divergence until Ralf agrees.

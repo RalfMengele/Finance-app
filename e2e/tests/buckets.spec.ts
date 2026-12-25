@@ -13,6 +13,8 @@ test.describe("with the example export", () => {
     await expect(figure(page, "Added")).toHaveText("20");
   });
 
+  // Scenario: bucket-suggestions / Import with unsure transactions
+  // Scenario: transaction-list / Three kinds of assignment
   test("the import reports the sorting and links to the unsure ones", async ({ page }) => {
     const sorting = page.getByText(/\d+ sorted into buckets, \d+ not sure\./);
     const [, sorted, unsure] = (await sorting.textContent())!.match(/(\d+) sorted.* (\d+) not sure/)!;
@@ -25,6 +27,10 @@ test.describe("with the example export", () => {
     for (const cell of await rows(page).all()) await expect(cell).toContainText("General expenses Not sure");
   });
 
+  // Scenario: bucket-suggestions / View suggestions
+  // Scenario: bucket-suggestions / Feedback after a choice
+  // Scenario: buckets / Correct a bucket
+  // Scenario: transaction-list / Three kinds of assignment
   test("three suggestions are shown, and a correction is learned", async ({ page }) => {
     await page.goto("/#transactions");
     await expect(row(page, "Shoe Box").first()).toContainText(/Shopping \d+\s%/);
@@ -40,6 +46,8 @@ test.describe("with the example export", () => {
     await expect(row(page, "Shoe Box").filter({ hasText: /Gifts \d+\s%/ })).toHaveCount(1);
   });
 
+  // Scenario: buckets / Several payments to one shop
+  // Scenario: buckets / Return to the suggestion
   test("a choice for the whole shop, and back to the app", async ({ page }) => {
     await page.goto("/#transactions");
     let dialog = await open(page, "Shoe Box");
@@ -54,6 +62,8 @@ test.describe("with the example export", () => {
     await expect(row(page, "Shoe Box").filter({ hasText: "your choice" })).toHaveCount(1);
   });
 
+  // Scenario: buckets / Transfer to an own account
+  // Scenario: transaction-list / Not spending
   test("Not spending leaves the totals", async ({ page }) => {
     await page.goto("/#transactions");
     await expect(figure(page, "Spending")).toHaveText("3.908,26 €");
@@ -62,6 +72,7 @@ test.describe("with the example export", () => {
     await expect(figure(page, "Spending")).toHaveText("3.008,26 €");
   });
 
+  // Scenario: transaction-list / Holidays this year
   test("the bucket filter covers list and totals", async ({ page }) => {
     await page.goto("/#transactions");
     await page.getByLabel("Bucket").selectOption("Holidays");
@@ -77,6 +88,10 @@ test.describe("with the example export", () => {
     await expect(dialog.getByRole("heading", { name: "Bucket" })).toHaveCount(0);
   });
 
+  // Scenario: buckets / First start with buckets
+  // Scenario: buckets / Add a bucket
+  // Scenario: buckets / Name already exists
+  // Scenario: buckets / Delete a bucket with transactions
   test("buckets can be added, renamed and deleted", async ({ page }) => {
     await page.goto("/#buckets");
     const table = page.locator(".buckets tbody tr");
@@ -115,6 +130,31 @@ test.describe("with the example export", () => {
   });
 });
 
+// Scenario: transaction-list / Open a bucket from another page
+test("links to a bucket or to Not sure show all years", async ({ page }) => {
+  const hotel = { type: "TRANSFER_OUTBOUND", name: "Example Hotel" };
+  const stranger = { type: "TRANSFER_OUTBOUND", name: "Max Example" };
+  await importFile(page, csv([
+    { ...hotel, id: "1", date: "2025-07-01" },
+    { ...hotel, id: "2", date: "2026-07-01" },
+    { ...stranger, id: "3", date: "2025-07-01" },
+    { ...stranger, id: "4", date: "2026-07-01" },
+  ]));
+  await expect(figure(page, "Added")).toHaveText("4");
+  await page.getByRole("link", { name: "Check the ones the app is not sure about" }).click();
+  await expect(rows(page).filter({ hasText: "Max Example" })).toContainText(["01.07.2026", "01.07.2025"]);
+
+  await page.goto("/#transactions");
+  await (await open(page, "Example Hotel")).getByRole("button", { name: "Holidays" }).click();
+  await expect(page.getByText("Saved in Holidays.")).toBeVisible();
+
+  await page.getByRole("link", { name: "Buckets" }).click();
+  await page.getByRole("link", { name: "Holidays" }).click();
+  // The model may put the other two transfers into Holidays as well.
+  await expect(rows(page).filter({ hasText: "Example Hotel" })).toContainText(["01.07.2026", "01.07.2025"]);
+});
+
+// Scenario: bucket-suggestions / Choice with a large history
 test("a choice with 10,000 transactions appears within three seconds", async ({ page }) => {
   test.setTimeout(60_000);
   const many = Array.from({ length: 10_000 }, (_, n) => ({ id: String(n), name: `Shop ${n % 700}` }));

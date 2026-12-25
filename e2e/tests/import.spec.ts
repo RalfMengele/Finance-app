@@ -1,5 +1,10 @@
 import { csv, expect, figure, FIXTURE, importFile, rows, test } from "./app";
 
+// Scenario: transaction-import / Valid export
+// Scenario: transaction-import / Overlapping exports
+// Scenario: local-hosting / First start
+// The test containers have no route to the internet, so this whole flow runs offline.
+// Scenario: local-hosting / PC is offline
 test("main flow: start empty, import, view, import an overlapping file", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "No transactions yet" })).toBeVisible();
@@ -20,6 +25,9 @@ test("main flow: start empty, import, view, import an overlapping file", async (
   await expect(page.getByText("19 of 19 transactions")).toBeVisible();
 });
 
+// Scenario: transaction-import / Mixed file
+// Scenario: transaction-import / New type from Trade Republic
+// Scenario: transaction-import / One unreadable amount
 test("a mixed file shows counts, unknown types and every row that was left out", async ({ page }) => {
   await importFile(page, FIXTURE);
   await expect(figure(page, "Not imported")).toHaveText("2");
@@ -28,6 +36,7 @@ test("a mixed file shows counts, unknown types and every row that was left out",
   await expect(page.getByRole("row", { name: "23 Date cannot be read: 21.12.2026" })).toBeVisible();
 });
 
+// Scenario: transaction-import / Known transaction has changed
 test("a changed transaction is shown as a conflict", async ({ page }) => {
   await importFile(page, csv([{ id: "1", name: "Shop", amount: "-10.00" }]));
   await expect(figure(page, "Added")).toHaveText("1");
@@ -36,6 +45,8 @@ test("a changed transaction is shown as a conflict", async ({ page }) => {
   await expect(page.getByText("amount: stored “-10.00”, file “-12.00”")).toBeVisible();
 });
 
+// Scenario: transaction-import / Required column is missing
+// Scenario: transaction-import / File was saved again by Excel
 test("unsuitable files are rejected with a reason, and a good file works afterwards", async ({ page }) => {
   await importFile(page, Buffer.from("date;category;type\n2026-01-01;CASH;X"));
   await expect(page.getByRole("alert")).toContainText("Use the original file from Trade Republic");
@@ -61,6 +72,19 @@ test("dropping two files asks for one at a time", async ({ page }) => {
   await expect(page.getByRole("alert")).toHaveText("Import one file at a time.");
 });
 
+// The page of every test also fails on requests to other addresses, see app.ts.
+// Scenario: local-hosting / Page loads
+test("every page loads only from the app itself", async ({ page }) => {
+  const hosts = new Set<string>();
+  page.on("request", (request) => hosts.add(new URL(request.url()).host));
+  for (const [address, heading] of [["transactions", "No transactions yet"], ["buckets", "Buckets"], ["import", "Import"]]) {
+    await page.goto(`/#${address}`);
+    await expect(page.getByRole("heading", { name: heading }).first()).toBeVisible();
+  }
+  expect([...hosts]).toEqual(["localhost:8080"]);
+});
+
+// Scenario: local-hosting / Database is still starting
 test("the app says that it is starting and continues by itself", async ({ page }) => {
   let ready = false;
   await page.route("**/api/health", (route) => (ready ? route.continue() : route.fulfill({ status: 503 })));
@@ -70,13 +94,22 @@ test("the app says that it is starting and continues by itself", async ({ page }
   await expect(page.getByRole("heading", { name: "No transactions yet" })).toBeVisible();
 });
 
-test("another website cannot use the app", async ({ request }) => {
-  const send = (headers: Record<string, string>) => request.get("/api/health", { headers });
+// Scenario: local-hosting / Another website sends a request
+test("another website cannot use the app", async ({ page, request }) => {
+  await importFile(page, csv([{ id: "1" }]));
+  await expect(figure(page, "Added")).toHaveText("1");
+  const file = { name: "export.csv", mimeType: "text/csv", buffer: csv([{ id: "2" }]) };
+  const upload = await request.post("/api/imports", { headers: { "Sec-Fetch-Site": "cross-site" }, multipart: { file } });
+  expect(upload.status()).toBe(403);
+  expect((await (await request.get("/api/transactions")).json()).stored).toBe(1);
+
+  const send = (headers: Record<string, string>) => request.get("/api/transactions", { headers });
   expect((await send({ "Sec-Fetch-Site": "cross-site" })).status()).toBe(403);
   expect((await send({ Host: "evil.example" })).status()).toBe(421);
   expect((await send({})).status()).toBe(200);
 });
 
+// Scenario: transaction-list / Large history
 test("10,000 transactions stay fast", async ({ page }) => {
   test.setTimeout(60_000);
   const many = Array.from({ length: 10_000 }, (_, n) => ({

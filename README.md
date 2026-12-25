@@ -34,7 +34,11 @@ These need [Node.js](https://nodejs.org) as well as Docker. They use invented da
 node scripts/test.mjs
 ```
 
-Runs the backend, frontend and browser tests. Add `pytest`, `vitest` or `playwright` to run only that part.
+Runs the backend, frontend and browser tests. Add `pytest`, `vitest` or `playwright` to run only that part. It also fails if a scenario in the specs has no test. To check only that:
+
+```powershell
+node scripts/check-scenarios.mjs
+```
 
 ```powershell
 node scripts/check-setup.mjs

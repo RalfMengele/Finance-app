@@ -27,6 +27,9 @@ def test_starter_examples_belong_to_default_buckets():
     assert [code for code, times in codes.items() if times > 1] == []
 
 
+# Scenario: bucket-suggestions / First import
+# Scenario: bucket-suggestions / Payment without a category code
+# Scenario: bucket-suggestions / Confident suggestion
 @pytest.mark.parametrize(
     "payment, bucket",
     [
@@ -49,6 +52,7 @@ def test_an_unknown_payment_gets_a_low_confidence():
     assert first(BucketModel(STARTERS, []), transfer).confidence < 0.5
 
 
+# Scenario: bucket-suggestions / View suggestions
 def test_three_different_suggestions_in_order():
     suggestions = BucketModel(STARTERS, []).suggest([card("Shop")])[0]
     confidences = [s.confidence for s in suggestions]
@@ -57,6 +61,7 @@ def test_three_different_suggestions_in_order():
     assert 0 < sum(confidences) <= 1
 
 
+# Scenario: bucket-suggestions / Same shop
 def test_one_choice_is_enough_for_the_same_shop():
     model = BucketModel(STARTERS, [(card("Kaufhaus Nord", "5311"), "leisure")])
     assert first(model, card("KAUFHAUS  NORD", "5311", "-95")).bucket == "leisure"
@@ -64,12 +69,14 @@ def test_one_choice_is_enough_for_the_same_shop():
     assert first(model, card("Warenhaus West", "5311")).bucket == "shopping"
 
 
+# Scenario: bucket-suggestions / Similar shop name
 def test_similar_shop_name_and_new_bucket():
     model = BucketModel(STARTERS, [(card("Tierwelt Nord"), "pets")] * 3)
     assert first(model, card("Tierwelt Süd")).bucket == "pets"
     assert first(model, card("Schraubenhandel")).confidence < 0.5
 
 
+# Scenario: bucket-suggestions / One shop, different buckets
 @pytest.mark.parametrize("times", [1, 5])
 def test_shop_with_different_choices_is_uncertain(times):
     model = BucketModel(STARTERS, [(card("Allerlei"), "gifts"), (card("Allerlei"), "leisure")] * times)
@@ -78,6 +85,7 @@ def test_shop_with_different_choices_is_uncertain(times):
     assert suggestions[0].confidence <= 0.7
 
 
+# Scenario: bucket-suggestions / Receipt changes the suggestion
 def test_receipt_text_changes_the_suggestion():
     model = BucketModel(STARTERS, [(card(f"Shop {n}", receipt="Dog food 2 kg"), "pets") for n in "ABC"])
 
@@ -87,6 +95,7 @@ def test_receipt_text_changes_the_suggestion():
     assert pets(card("Online Shop", "5942", receipt="dog food")) > pets(card("Online Shop", "5942"))
 
 
+# Scenario: bucket-suggestions / Fewer than three buckets known to the model
 def test_few_or_no_buckets():
     payment = card("Shop")
     assert BucketModel({}, []).suggest([payment]) == [[]]

@@ -42,6 +42,7 @@ try {
   await Promise.all(
     Object.entries(probes).map(async ([service, [probe, ...inside]]) => {
       check(`${service}: probe works inside the app`, !(await fails(probe(...inside))));
+      // Scenario: local-hosting / Container tries to connect out
       check(`${service}: cannot reach an internet address`, await fails(probe("1.1.1.1", 443)));
       check(`${service}: cannot reach an internet name`, await fails(probe("example.com", 443)));
     }),
@@ -55,6 +56,7 @@ try {
   check("only the frontend is published, on 127.0.0.1", published.join() === `127.0.0.1:${PORT}->`, published.join());
   const addresses = Object.values(networkInterfaces()).flat().filter((a) => a.family === "IPv4" && !a.internal);
   for (const { address } of addresses) {
+    // Scenario: local-hosting / Another device on the home network
     check(`not reachable at ${address}`, await fails(fetch(`http://${address}:${PORT}/`, { signal: AbortSignal.timeout(3000) })));
   }
 
@@ -67,6 +69,7 @@ try {
   await compose("build", "--no-cache", "backend");
   await compose("up", "-d");
   await waitForApp();
+  // Scenario: local-hosting / Rebuild after an import
   check("data survives stop, rebuild and start", (await count()) === 20);
 } catch (error) {
   failed = true;
