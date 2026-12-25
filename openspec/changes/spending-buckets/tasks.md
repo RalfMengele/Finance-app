@@ -25,4 +25,4 @@
 
 - [x] 4.1 Verify that a choice is confirmed within three seconds with 10,000 transactions
 - [x] 4.2 Run all tests and the setup check, and walk through the scenarios in a browser with invented data
-- [ ] 4.3 Update the running app; verify that all stored transactions are still there and look only at counts per bucket
+- [x] 4.3 Update the running app; verify that all stored transactions are still there and look only at counts per bucket
