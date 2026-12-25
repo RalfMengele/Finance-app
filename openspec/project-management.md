@@ -29,7 +29,7 @@ A separate helper on your PC fetches receipts when you import a CSV. The app its
 **ML categorization with Gmail data** ([concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G))  
 The learning model also uses what you bought, not only the shop name. It still works when there is no receipt.
 
-**Local LLM set up** ([concept](https://claude.ai/artifact/L3DNCyFToCY2b8SivLM3qP))  
+**Local LLM set up** ([concept](https://claude.ai/artifact/L3DNCyFToCY2b8SivLM3qP), branch `local-ai`)  
 Runs a small AI model on your PC that starts with the app. It needs no internet once installed.
 
 **Local LLM for low confidence categorizations** ([concept](https://claude.ai/artifact/L3DNCyFToCY2b8SivLM3qP))  
