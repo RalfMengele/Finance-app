@@ -23,7 +23,7 @@ Sorts each transaction into a bucket and shows the three best matches with confi
 **Budgets and dashboard** ([idea](https://github.com/RalfMengele/Finance-app/blob/db7657391f8ca6a9496881a5db49a0f7a01fbc15/openspec/roadmap.md))  
 Gives each bucket a budget for the year and shows where you are over. Uneven costs such as holidays can use the whole year's budget at any time.
 
-**Connection to Gmail API** ([concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G))  
+**Connection to Gmail API** ([concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G), branch `gmail-receipts`)  
 A separate helper on your PC fetches receipts when you import a CSV. The app itself stays offline.
 
 **ML categorization with Gmail data** ([concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G))  
