@@ -12,7 +12,7 @@ FROM base AS test
 COPY requirements-dev.txt .
 RUN pip install --no-cache-dir --disable-pip-version-check -r requirements-dev.txt
 COPY tests tests
-CMD ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--cov=app", "--cov-branch", "--cov-report=term", "--cov-report=lcov:coverage/backend.lcov", "--cov-report=xml:coverage/backend.xml"]
+CMD ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--cov=app", "--cov-branch", "--cov-report=term", "--cov-report=lcov:coverage/backend.lcov"]
 
 FROM base AS app
 USER nobody

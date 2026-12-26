@@ -5,7 +5,7 @@ import { join } from "node:path";
 /** Percent of lines and branches that the tests must run, for the backend and the frontend each. */
 export const LIMIT = 80;
 
-/** Lines and branches together, which is how SonarQube counts too. */
+/** Lines and branches together. */
 export function percent(lcov) {
   const sum = (...keys) =>
     [...lcov.matchAll(/^(LF|LH|BRF|BRH):(\d+)/gm)].reduce((total, [, key, n]) => total + (keys.includes(key) ? Number(n) : 0), 0);
@@ -35,9 +35,5 @@ export function checkCoverage(root, parts) {
     // Rounded down, so that 79.96% does not look like 80%.
     return `${part}: ${(Math.floor(found * 10) / 10).toFixed(1)}%, at least ${LIMIT}% needed`;
   });
-  const xml = join(folder, "backend.xml");
-  if (parts.includes("backend") && existsSync(xml)) {
-    replace(xml, (text) => text.replace(/<source>.*<\/source>/, () => `<source>${join(root, "backend", "app")}</source>`));
-  }
   return { ok, lines };
 }

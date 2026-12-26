@@ -54,7 +54,7 @@ Prints the columns and transaction types of an export, without names, amounts or
 
 ## Checks on GitHub
 
-`.github/workflows/checks.yml` runs the tests and the setup check for every pull request and every change to `main`. SonarQube Cloud then shows the coverage and looks for bugs and security problems.
+`.github/workflows/checks.yml` runs the tests and the setup check for every pull request and every change to `main`.
 
 ## How we work
 
