@@ -14,7 +14,7 @@ A personal finance app that tracks Ralf's spending against budgets. It runs enti
 - **`openspec/project-management.md` is Ralf's overview.** Each feature has its name, a link and a description of two short sentences. Keep it current:
   - Planned: listed under "Road map" with a link to its concept, if there is one. No spec yet.
   - Next up: create the branch and write the spec there, in `openspec/changes/`. Add the branch name to the road map entry. Ralf reviews the spec before any code is written.
-  - Done: once Ralf approves the result, check it with the `openspec-verify-change` skill, archive the change on the branch so its spec moves to `openspec/specs/`, move the entry to "Done (specs)", then merge into `main`.
+  - Done: once Ralf approves the result, check it with the `openspec-verify-change` skill, archive the change on the branch so its spec moves to `openspec/specs/`, move the entry to "Done (specs)", then merge into `main` through a pull request whose checks on GitHub have passed.
 
 ## Project rules
 
@@ -30,6 +30,7 @@ A personal finance app that tracks Ralf's spending against budgets. It runs enti
 
 - **Every scenario in a spec has a test.** Write the test first, see it fail for the right reason, then write the code. Directly above the test, name what it covers: `# Scenario: <spec> / <scenario name>` (`//` in JavaScript). `node scripts/check-scenarios.mjs` lists scenarios without a test, and the test run fails if there are any.
 - If a scenario cannot be tested automatically, add it to `openspec/manual-checks.md` as `- <spec> / <scenario name>: what to do`, and tell Ralf why.
+- **The tests run at least 80% of the code,** in the backend and in the frontend each. The test run fails below that. Do not write tests only to raise the number.
 - **Every feature has unit tests.** Backend features also have tests against a real test database.
 - **Every frontend feature has Playwright tests** that are saved in the repository and cover its main flows.
 - Before a feature is reported as done, and again before its change is archived, all tests pass, the code and the tests have been compared with every scenario, and Claude has walked through its spec scenarios in a real browser. The end report includes the results.

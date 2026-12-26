@@ -21,6 +21,9 @@ Sorts each transaction into a bucket and shows the three best matches with confi
 
 # Road map
 
+**Checks on GitHub** (branch `github-checks`)  
+GitHub runs all tests before a merge, and SonarQube shows the coverage. Less than 80% fails.
+
 **Tests from specs** (branch `tests-from-specs`, [spec](changes/tests-from-specs/proposal.md))  
 Every scenario in a spec has a test that names it. The test run fails if one is missing.
 

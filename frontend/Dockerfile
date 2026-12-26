@@ -8,6 +8,8 @@ FROM source AS test
 CMD ["npm", "test"]
 
 FROM source AS build
+# Set only for tests.
+ARG COVERAGE=
 RUN npm run build
 
 FROM nginx:1.31.11-alpine AS app
