@@ -1,7 +1,6 @@
 # Status quo
 - App: http://localhost:8420 ([how to start](../README.md))
 - Your turn:
-  - [ ] Review tests from specs and approve the merge
   - [ ] Review the [Gmail and tax concept](https://claude.ai/artifact/8ZXqcLrr78tEcj712PUj9G) and answer its questions
   - [ ] Confirm the road map order
 
@@ -19,13 +18,13 @@ The app runs only on your PC and makes no internet connections. Your data surviv
 **Buckets and learning model** ([buckets](specs/buckets/spec.md), [suggestions](specs/bucket-suggestions/spec.md))  
 Sorts each transaction into a bucket and shows the three best matches with confidence. It learns when you correct a bucket.
 
-# Road map
+**Tests from specs** ([spec](changes/archive/2026-12-26-tests-from-specs/proposal.md))  
+Every scenario in a spec has a test that names it. The test run fails if one is missing.
 
-**Checks on GitHub** (branch `github-checks`)  
+**Checks on GitHub** ([file](../.github/workflows/checks.yml))  
 GitHub runs all tests before a merge. It fails if they cover less than 80% of the code.
 
-**Tests from specs** (branch `tests-from-specs`, [spec](changes/tests-from-specs/proposal.md))  
-Every scenario in a spec has a test that names it. The test run fails if one is missing.
+# Road map
 
 **Budgets and dashboard** ([idea](https://github.com/RalfMengele/Finance-app/blob/db7657391f8ca6a9496881a5db49a0f7a01fbc15/openspec/roadmap.md))  
 Gives each bucket a budget for the year and shows where you are over. Uneven costs such as holidays can use the whole year's budget at any time.
