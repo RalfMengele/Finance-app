@@ -34,7 +34,11 @@ These need [Node.js](https://nodejs.org) as well as Docker. They use invented da
 node scripts/test.mjs
 ```
 
-Runs the backend, frontend and browser tests. Add `pytest`, `vitest` or `playwright` to run only that part.
+Runs the backend, frontend and browser tests. Add `pytest`, `vitest` or `playwright` to run only that part. It also fails if a scenario in the specs has no test, or if the tests run less than 80% of the backend or frontend code. To check only the scenarios:
+
+```powershell
+node scripts/check-scenarios.mjs
+```
 
 ```powershell
 node scripts/check-setup.mjs
@@ -47,6 +51,10 @@ node scripts/describe-export.mjs private/Transaktionsexport.csv
 ```
 
 Prints the columns and transaction types of an export, without names, amounts or IBANs. Useful when Trade Republic changes the format.
+
+## Checks on GitHub
+
+`.github/workflows/checks.yml` runs the tests and the setup check for every pull request and every change to `main`.
 
 ## How we work
 

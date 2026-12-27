@@ -11,6 +11,8 @@ def stored(engine) -> int:
         return connection.execute(select(func.count()).select_from(transactions)).scalar_one()
 
 
+# Scenario: transaction-import / New type from Trade Republic
+# Scenario: transaction-import / One unreadable amount
 def test_fixture_counts_add_up(upload, engine):
     result = upload(FIXTURE.read_bytes()).json()
     assert result["counts"] == {"added": 20, "already_imported": 0, "conflicts": 0, "not_imported": 2}
@@ -19,6 +21,7 @@ def test_fixture_counts_add_up(upload, engine):
     assert stored(engine) == 20
 
 
+# Scenario: transaction-import / Mixed file
 def test_mixed_file(upload):
     known = [row(transaction_id=f"known-{n}") for n in range(38)]
     upload(export(*known))
@@ -30,6 +33,7 @@ def test_mixed_file(upload):
     assert result["rows"] == 100
 
 
+# Scenario: transaction-import / Foreign card payment
 def test_exact_values_and_column_order_are_kept(upload, engine):
     source = row(amount="-0.100000", fee="-0.20", tax="0.0000001")
     upload(export(source))
@@ -41,6 +45,14 @@ def test_exact_values_and_column_order_are_kept(upload, engine):
     assert list(found["raw"]) == COLUMNS
 
 
+# Scenario: transaction-import / Securities movement without money
+def test_securities_movement_is_stored_with_a_zero_total(upload, client):
+    upload(export(row(category="DELIVERY", type="FREE_RECEIPT", amount="", currency="")))
+    (item,) = client.get("/api/transactions").json()["items"]
+    assert Decimal(item["total"]) == 0
+
+
+# Scenario: transaction-import / Overlapping exports
 def test_overlapping_exports(upload, engine):
     january, march, april = (row(transaction_id=i) for i in ("jan", "mar", "apr"))
     upload(export(january, march))
@@ -49,6 +61,7 @@ def test_overlapping_exports(upload, engine):
     assert stored(engine) == 3
 
 
+# Scenario: transaction-import / Known transaction has changed
 def test_changed_row_is_a_conflict_and_keeps_the_stored_values(upload, client):
     upload(export(row()))
     result = upload(export(row(amount="-12.50"))).json()
@@ -69,6 +82,7 @@ def test_repeated_rows_inside_one_file(upload):
     assert result["counts"] == {"added": 1, "already_imported": 1, "conflicts": 1, "not_imported": 0}
 
 
+# Scenario: transaction-import / File was saved again by Excel
 def test_rejected_file_stores_nothing(upload, engine):
     response = upload(export(row(), delimiter=";"))
     assert response.status_code == 400
@@ -76,6 +90,7 @@ def test_rejected_file_stores_nothing(upload, engine):
     assert stored(engine) == 0
 
 
+# Scenario: transaction-import / Database stops during an import
 def test_database_failure_during_import_stores_nothing(upload, engine):
     killed = []
 

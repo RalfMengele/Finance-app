@@ -4,6 +4,7 @@
   "type": "module",
   "devDependencies": {
     "@playwright/test": "1.66.1",
+    "monocart-coverage-reports": "3.3.3",
     "pg": "8.16.3"
   }
 }

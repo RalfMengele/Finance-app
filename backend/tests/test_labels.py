@@ -5,6 +5,14 @@ import pytest
 from app.labels import label_for
 
 
+# Scenario: transaction-import / Card payment
+# Scenario: transaction-import / Card payment of zero
+# Scenario: transaction-import / Card fee
+# Scenario: transaction-import / Card refund
+# Scenario: transaction-import / Transfer or direct debit
+# Scenario: transaction-import / Deposit or interest on cash
+# Scenario: transaction-import / Investment activity
+# Scenario: transaction-import / New type from Trade Republic
 @pytest.mark.parametrize(
     "category, type_, asset_class, amount, expected",
     [
@@ -12,6 +20,7 @@ from app.labels import label_for
         ("CASH", "CARD_TRANSACTION_INTERNATIONAL", "", "-5", "spending"),
         ("CASH", "CARD_TRANSACTION", "", "5", "refund"),
         ("CASH", "CARD_TRANSACTION_INTERNATIONAL", "", "5", "refund"),
+        ("CASH", "CARD_TRANSACTION", "", "0", "spending"),
         ("CASH", "CARD_ORDERING_FEE", "", "-5", "spending"),
         ("CASH", "TRANSFER_OUTBOUND", "", "-5", "spending"),
         ("CASH", "TRANSFER_INBOUND", "", "5", "money_in"),

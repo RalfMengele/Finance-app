@@ -10,6 +10,7 @@ def parse(*rows, **options):
     return parse_file(export(*rows, **options).encode())
 
 
+# Scenario: transaction-import / Columns in a different order
 def test_columns_in_another_order_and_extra_columns():
     columns = [*reversed(COLUMNS), "something_new"]
     parsed = parse(row(something_new="x"), columns=columns)
@@ -28,6 +29,9 @@ def test_byte_order_mark_and_line_endings():
     assert len(parsed.rows) == 1
 
 
+# Scenario: transaction-import / Required column is missing
+# Scenario: transaction-import / File was saved again by Excel
+# Scenario: transaction-import / File has no transactions
 @pytest.mark.parametrize(
     "content, message",
     [
@@ -46,6 +50,7 @@ def test_unsuitable_files(content, message):
         parse_file(content)
 
 
+# Scenario: transaction-import / One unreadable amount
 @pytest.mark.parametrize(
     "values, reason",
     [
@@ -80,12 +85,14 @@ def test_line_number_after_a_line_break_inside_a_value():
     assert parsed.errors[0]["line"] == 4
 
 
+# Scenario: transaction-import / Foreign card payment
 def test_foreign_payment_total_includes_the_fee():
     parsed = parse(row(amount="-53.060000", fee="-1.00", original_amount="-999246.70", original_currency="IDR"))
     assert parsed.rows[0].amount == Decimal("-53.060000")
     assert parsed.rows[0].total == Decimal("-54.06")
 
 
+# Scenario: transaction-import / Interest with tax withheld
 def test_interest_total_subtracts_tax():
     parsed = parse(row(type="INTEREST_PAYMENT", amount="2.41", tax="-0.47"))
     assert parsed.rows[0].total == Decimal("1.94")

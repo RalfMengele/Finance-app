@@ -2,6 +2,8 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "tests",
+  globalSetup: "./coverage.ts",
+  globalTeardown: "./coverage-report.ts",
   // All tests share one database, which each test empties first.
   workers: 1,
   timeout: 20_000,

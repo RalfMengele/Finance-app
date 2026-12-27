@@ -1,5 +1,7 @@
 import { test as base, expect, type Page } from "@playwright/test";
+import { CoverageReport } from "monocart-coverage-reports";
 import pg from "pg";
+import { coverageOptions } from "../coverage";
 
 export { expect };
 
@@ -26,7 +28,9 @@ export const test = base.extend({
       if (message.text().includes("Content Security Policy")) problems.push(message.text());
     });
     await page.clock.setFixedTime(new Date("2026-12-23T12:00:00Z"));
+    await page.coverage.startJSCoverage({ resetOnNavigation: false });
     await use(page);
+    await new CoverageReport(coverageOptions).add(await page.coverage.stopJSCoverage());
     expect(problems).toEqual([]);
   },
 });

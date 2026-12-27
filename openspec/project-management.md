@@ -18,6 +18,12 @@ The app runs only on your PC and makes no internet connections. Your data surviv
 **Buckets and learning model** ([buckets](specs/buckets/spec.md), [suggestions](specs/bucket-suggestions/spec.md))  
 Sorts each transaction into a bucket and shows the three best matches with confidence. It learns when you correct a bucket.
 
+**Tests from specs** ([spec](changes/archive/2026-12-26-tests-from-specs/proposal.md))  
+Every scenario in a spec has a test that names it. The test run fails if one is missing.
+
+**Checks on GitHub** ([file](../.github/workflows/checks.yml))  
+GitHub runs all tests before a merge. It fails if they cover less than 80% of the code.
+
 # Road map
 
 **Budgets and dashboard** ([idea](https://github.com/RalfMengele/Finance-app/blob/db7657391f8ca6a9496881a5db49a0f7a01fbc15/openspec/roadmap.md))  
@@ -40,3 +46,6 @@ Flags expenses you may be able to deduct and shows them in their own tab. The AI
 
 **Refund matching** ([idea](https://github.com/RalfMengele/Finance-app/blob/db7657391f8ca6a9496881a5db49a0f7a01fbc15/openspec/roadmap.md))  
 Links a refund to its purchase so both cancel out in the right bucket. Unclear matches are left for you to confirm.
+
+**SonarQube**  
+Shows test coverage and finds bugs and security problems in every pull request. It is free for public repositories and needs an account.

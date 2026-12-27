@@ -16,6 +16,7 @@ services:
 
   frontend:
     extends: { file: compose.yaml, service: frontend }
+    build: { args: { COVERAGE: "1" } }
     ports: !override []
     networks: !override [internal]
     restart: "no"
@@ -26,6 +27,8 @@ services:
       TEST_DATABASE_ADMIN_URL: postgresql://finance:finance@db/finance
     depends_on:
       db: { condition: service_healthy }
+    volumes:
+      - ./coverage:/srv/coverage
     networks: [internal]
 
   vitest:
@@ -41,6 +44,7 @@ services:
     volumes:
       - ./backend/tests/fixtures:/srv/fixtures:ro
       - ./e2e/test-results:/srv/test-results
+      - ./coverage:/srv/coverage
     depends_on:
       backend: { condition: service_healthy }
       frontend: { condition: service_healthy }
